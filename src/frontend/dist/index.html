@@ -1,21 +1,1461 @@
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ARUMI — Dress with Purpose. Live with Grace.</title>
-    <meta name="description" content="Arumi is a premium fashion brand offering world-class clothing for men and women." />
-    <meta property="og:title" content="ARUMI — Luxury Fashion" />
-    <meta property="og:description" content="Dress with Purpose. Live with Grace. Explore Arumi's premium collections." />
-    <meta property="og:image" content="/assets/generated/hero-woman.dim_1400x800.jpg" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-l2F9QqxK.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index--ugQNruw.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARUMI — World-Class Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #fafaf8;
+      --beige: #f5f0e8;
+      --gold: #b8973a;
+      --gold-light: #d4af55;
+      --muted: #8a8680;
+      --border: #e2ddd6;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--white); color: var(--black); overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+    input { font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--white); }
+    ::-webkit-scrollbar-thumb { background: var(--border); }
+
+    /* ── Utility ── */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .hidden { display: none !important; }
+
+    /* ════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    #navbar.scrolled { border-color: var(--border); box-shadow: 0 1px 12px rgba(0,0,0,.06); }
+    .nav-inner {
+      max-width: 1400px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 24px; letter-spacing: .2em;
+      font-weight: 600; color: var(--black);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-links a {
+      font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(10,10,10,.65); transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 1px; background: var(--gold); transform: scaleX(0);
+      transform-origin: left; transition: transform .2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.sale { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .nav-btn {
+      position: relative; padding: 4px;
+      color: rgba(10,10,10,.65); transition: color .2s;
+    }
+    .nav-btn:hover { color: var(--black); }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .badge {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--black); color: var(--white);
+      font-size: 9px; width: 16px; height: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--sans);
+    }
+    .menu-btn { display: none; }
+
+    /* Search bar */
+    #search-bar {
+      border-top: 1px solid var(--border);
+      max-height: 0; overflow: hidden; transition: max-height .3s;
+    }
+    #search-bar.open { max-height: 60px; }
+    #search-bar input {
+      width: 100%; max-width: 1400px; margin: 0 auto; display: block;
+      padding: 10px 24px; background: transparent;
+      border: none; outline: none;
+      font-size: 14px; color: var(--black);
+    }
+    #search-bar input::-moz-placeholder { color: var(--muted); }
+    #search-bar input::placeholder { color: var(--muted); }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none; border-top: 1px solid var(--border);
+      background: var(--white); padding: 24px;
+      flex-direction: column; gap: 20px;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--black);
+    }
+
+    /* ════════════════════════════════════
+       PAGES
+    ════════════════════════════════════ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ════════════════════════════════════
+       HOME PAGE
+    ════════════════════════════════════ */
+    /* Hero */
+    .hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; }
+    .hero-overlay { position: absolute; inset: 0; background: rgba(10,10,10,.3); }
+    .hero-content {
+      position: relative; z-index: 1; text-align: center;
+      color: var(--white); padding: 0 24px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-eyebrow {
+      font-family: var(--sans); font-size: 10px; letter-spacing: .4em;
+      text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: var(--serif); font-size: clamp(40px, 8vw, 80px);
+      line-height: 1.1; margin-bottom: 24px;
+    }
+    .hero-subtitle {
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.7); margin-bottom: 40px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white); color: var(--black);
+      padding: 14px 40px; font-size: 11px; letter-spacing: .2em;
+      text-transform: uppercase; transition: background .2s, color .2s;
+    }
+    .btn-primary:hover { background: var(--gold); color: var(--black); }
+    .btn-primary svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .scroll-indicator {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.5);
+    }
+    .scroll-line {
+      width: 1px; height: 40px; background: rgba(255,255,255,.3);
+      animation: pulse 2s ease infinite;
+    }
+    .scroll-text { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; }
+
+    /* Sale banner */
+    .sale-banner {
+      background: var(--black); color: var(--white);
+      padding: 14px; text-align: center;
+    }
+    .sale-banner p { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; }
+    .sale-banner .code { color: var(--gold); font-weight: 600; }
+
+    /* Section header */
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .eyebrow {
+      font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .section-title { font-family: var(--serif); font-size: clamp(28px,4vw,40px); }
+
+    /* Collections grid */
+    .collections-section { max-width: 1400px; margin: 0 auto; padding: 80px 24px; }
+    .collections-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .collection-card {
+      position: relative; display: block; overflow: hidden;
+      aspect-ratio: 3/4; background: var(--beige); cursor: pointer;
+    }
+    .collection-card img {
+      width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover;
+      transition: transform .7s ease;
+    }
+    .collection-card:hover img { transform: scale(1.05); }
+    .collection-card-overlay {
+      position: absolute; inset: 0; background: rgba(10,10,10,.2);
+      transition: background .3s;
+    }
+    .collection-card:hover .collection-card-overlay { background: rgba(10,10,10,.4); }
+    .collection-card-label {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 20px;
+    }
+    .collection-card-label h3 { font-family: var(--serif); font-size: 20px; color: var(--white); }
+    .collection-card-label p {
+      font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.65); margin-top: 4px;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .collection-card-label svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    /* Featured / Products grid */
+    .featured-section { padding: 64px 0; background: var(--beige); }
+    .featured-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+    .featured-header {
+      display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px;
+    }
+    .featured-header .view-all {
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--black); border-bottom: 1px solid var(--black);
+      padding-bottom: 2px; display: flex; align-items: center; gap: 4px;
+      transition: color .2s, border-color .2s;
+    }
+    .featured-header .view-all:hover { color: var(--gold); border-color: var(--gold); }
+    .featured-header .view-all svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .products-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+
+    /* Product card */
+    .product-card { cursor: pointer; }
+    .product-card-img {
+      position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--white);
+    }
+    .product-card-img img {
+      width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.04); }
+    .product-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--black); color: var(--white);
+      font-size: 9px; letter-spacing: .15em; text-transform: uppercase;
+      padding: 4px 10px;
+    }
+    .product-badge.sale { background: var(--gold); color: var(--black); }
+    .wishlist-btn {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--white); width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .2s;
+    }
+    .product-card:hover .wishlist-btn { opacity: 1; }
+    .wishlist-btn.active { opacity: 1; }
+    .wishlist-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .wishlist-btn.active svg { fill: var(--gold); stroke: var(--gold); }
+    .product-info { padding: 12px 0 0; }
+    .product-brand { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .product-name { font-family: var(--serif); font-size: 16px; margin: 4px 0; }
+    .product-price { display: flex; align-items: center; gap: 8px; }
+    .price { font-size: 13px; font-weight: 500; }
+    .price-original { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+
+    /* Gender banners */
+    .gender-banners { display: grid; grid-template-columns: 1fr; }
+    .gender-banner {
+      position: relative; display: block; overflow: hidden;
+      aspect-ratio: 16/9; cursor: pointer;
+    }
+    .gender-banner img { width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; transition: transform .7s; }
+    .gender-banner:hover img { transform: scale(1.05); }
+    .gender-banner-overlay {
+      position: absolute; inset: 0; background: rgba(10,10,10,.3);
+      transition: background .3s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--white);
+    }
+    .gender-banner:hover .gender-banner-overlay { background: rgba(10,10,10,.5); }
+    .gender-banner-overlay h3 { font-family: var(--serif); font-size: clamp(24px,4vw,40px); }
+    .gender-banner-overlay p {
+      font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.65); margin-top: 8px;
+    }
+    .gender-banner-btn {
+      margin-top: 20px; border: 1px solid rgba(255,255,255,.6);
+      padding: 12px 32px; font-size: 10px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--white);
+      transition: background .2s, color .2s;
+    }
+    .gender-banner:hover .gender-banner-btn { background: var(--white); color: var(--black); }
+
+    /* About strip */
+    .about-strip {
+      background: var(--black); color: var(--white);
+      padding: 80px 24px; text-align: center;
+    }
+    .about-strip-inner { max-width: 640px; margin: 0 auto; }
+    .about-strip .eyebrow { color: rgba(255,255,255,.35); }
+    .about-strip h2 {
+      font-family: var(--serif); font-size: clamp(24px,3vw,36px);
+      font-style: italic; line-height: 1.5; color: var(--white);
+    }
+    .about-strip p { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,.55); margin-top: 24px; }
+    .link-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-top: 32px; transition: color .2s;
+    }
+    .link-gold:hover { color: var(--gold-light); }
+    .link-gold svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    /* Testimonials */
+    .testimonials-section { max-width: 1400px; margin: 0 auto; padding: 80px 24px; }
+    .testimonials-grid { display: grid; gap: 24px; }
+    .testimonial-card { border: 1px solid var(--border); padding: 32px; }
+    .stars { display: flex; gap: 2px; margin-bottom: 16px; }
+    .star svg {
+      width: 13px; height: 13px; stroke: var(--gold);
+      fill: var(--gold);
+    }
+    .testimonial-text {
+      font-family: var(--serif); font-size: 17px; font-style: italic;
+      line-height: 1.6; color: rgba(10,10,10,.75); margin-bottom: 24px;
+    }
+    .testimonial-name { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+    .testimonial-loc { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    /* ════════════════════════════════════
+       COLLECTION PAGE
+    ════════════════════════════════════ */
+    .collection-hero {
+      position: relative; height: 280px; display: flex;
+      align-items: center; overflow: hidden; background: var(--beige);
+      margin-top: 64px;
+    }
+    .collection-hero img { position: absolute; inset: 0; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; }
+    .collection-hero-overlay { position: absolute; inset: 0; background: rgba(10,10,10,.4); }
+    .collection-hero-content {
+      position: relative; z-index: 1;
+      max-width: 1400px; margin: 0 auto; padding: 0 24px;
+    }
+    .collection-hero-content .eyebrow { color: rgba(255,255,255,.55); }
+    .collection-hero-content h1 {
+      font-family: var(--serif); font-size: clamp(36px,6vw,60px);
+      color: var(--white);
+    }
+    .collection-hero-content p {
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.65); margin-top: 8px;
+    }
+    .collection-body { max-width: 1400px; margin: 0 auto; padding: 56px 24px; }
+    .count-label { font-size: 12px; color: var(--muted); margin-bottom: 32px; }
+    .collection-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+
+    /* ════════════════════════════════════
+       ABOUT PAGE
+    ════════════════════════════════════ */
+    .about-hero {
+      position: relative; height: 70vh; min-height: 500px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin-top: 64px;
+    }
+    .about-hero img { position: absolute; inset: 0; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; }
+    .about-hero-overlay { position: absolute; inset: 0; background: rgba(10,10,10,.5); }
+    .about-hero-content {
+      position: relative; z-index: 1; text-align: center;
+      color: var(--white); padding: 0 24px;
+    }
+    .about-hero-content .eyebrow { color: rgba(255,255,255,.5); }
+    .about-hero-content h1 {
+      font-family: var(--serif); font-size: clamp(40px,7vw,72px); line-height: 1.1;
+    }
+    .about-story { max-width: 768px; margin: 0 auto; padding: 80px 24px; text-align: center; }
+    .about-story .eyebrow { color: var(--muted); }
+    .about-story h2 { font-family: var(--serif); font-size: 32px; margin: 16px 0 32px; }
+    .about-story p { font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 20px; }
+    .values-section { background: var(--beige); padding: 80px 24px; }
+    .values-inner { max-width: 1400px; margin: 0 auto; }
+    .values-grid { display: grid; gap: 40px; margin-top: 56px; }
+    .value-card { text-align: center; }
+    .value-icon {
+      width: 48px; height: 48px; border: 1px solid rgba(10,10,10,.2);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .value-icon svg { width: 20px; height: 20px; stroke: var(--black); fill: none; stroke-width: 1.5; }
+    .value-card h3 { font-family: var(--serif); font-size: 20px; margin-bottom: 12px; }
+    .value-card p { font-size: 13px; line-height: 1.8; color: var(--muted); }
+    .gallery-section { max-width: 1400px; margin: 0 auto; padding: 80px 24px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 48px; }
+    .gallery-grid img { width: 100%; aspect-ratio: 1; -o-object-fit: cover; object-fit: cover; transition: transform .5s; }
+    .gallery-grid .gallery-item { overflow: hidden; }
+    .gallery-grid .gallery-item:hover img { transform: scale(1.05); }
+
+    /* ════════════════════════════════════
+       PRODUCT MODAL
+    ════════════════════════════════════ */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(10,10,10,.6);
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .overlay.open { opacity: 1; pointer-events: all; }
+    #product-modal {
+      position: fixed; inset: 0; z-index: 201;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    #product-modal.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--white); max-width: 900px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-img { position: relative; }
+    .modal-img img { width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; min-height: 400px; }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--white); width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close svg { width: 18px; height: 18px; stroke: var(--black); fill: none; stroke-width: 1.5; }
+    .modal-body { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+    .modal-brand { font-size: 9px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+    .modal-name { font-family: var(--serif); font-size: 28px; margin: 8px 0 16px; }
+    .modal-price { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .modal-price .price { font-size: 18px; font-weight: 600; }
+    .modal-desc { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 24px; }
+    .size-label { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 10px; font-weight: 500; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .size-btn {
+      width: 40px; height: 40px; border: 1px solid var(--border);
+      font-size: 11px; text-transform: uppercase; transition: all .2s;
+    }
+    .size-btn:hover { border-color: var(--black); }
+    .size-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-add-cart {
+      background: var(--black); color: var(--white);
+      padding: 14px; font-size: 11px; letter-spacing: .2em;
+      text-transform: uppercase; transition: background .2s;
+    }
+    .btn-add-cart:hover { background: var(--gold); }
+    .btn-wishlist-modal {
+      border: 1px solid var(--border); padding: 13px;
+      font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: border-color .2s;
+    }
+    .btn-wishlist-modal svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .btn-wishlist-modal:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-wishlist-modal.active { border-color: var(--gold); color: var(--gold); }
+    .btn-wishlist-modal.active svg { fill: var(--gold); stroke: var(--gold); }
+
+    /* ════════════════════════════════════
+       CART SIDEBAR
+    ════════════════════════════════════ */
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 420px; max-width: 100%;
+      background: var(--white); z-index: 202;
+      transform: translateX(100%); transition: transform .35s ease;
+      display: flex; flex-direction: column;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px; border-bottom: 1px solid var(--border);
+    }
+    .sidebar-header h2 { font-family: var(--serif); font-size: 22px; }
+    .sidebar-close svg { width: 20px; height: 20px; stroke: var(--black); fill: none; stroke-width: 1.5; }
+    .sidebar-body { flex: 1; overflow-y: auto; padding: 24px; }
+    .empty-state { text-align: center; padding: 60px 0; }
+    .empty-state p { font-family: var(--serif); font-size: 18px; color: var(--muted); }
+    .cart-item {
+      display: grid; grid-template-columns: 80px 1fr;
+      gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .cart-item img { width: 80px; height: 96px; -o-object-fit: cover; object-fit: cover; }
+    .cart-item-info { display: flex; flex-direction: column; }
+    .cart-item-name { font-family: var(--serif); font-size: 15px; }
+    .cart-item-size { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin: 4px 0 10px; }
+    .cart-item-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .qty-ctrl { display: flex; align-items: center; gap: 12px; }
+    .qty-ctrl button { font-size: 16px; color: var(--muted); transition: color .2s; }
+    .qty-ctrl button:hover { color: var(--black); }
+    .qty-ctrl span { font-size: 13px; min-width: 16px; text-align: center; }
+    .remove-btn { font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; transition: color .2s; }
+    .remove-btn:hover { color: var(--black); }
+    .sidebar-footer {
+      padding: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .discount-row { display: flex; gap: 8px; }
+    .discount-input {
+      flex: 1; border: 1px solid var(--border); padding: 10px 12px;
+      font-size: 12px; outline: none; transition: border-color .2s;
+      letter-spacing: .05em; text-transform: uppercase;
+    }
+    .discount-input:focus { border-color: var(--black); }
+    .btn-apply {
+      border: 1px solid var(--black); padding: 10px 16px;
+      font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+      transition: background .2s, color .2s;
+    }
+    .btn-apply:hover { background: var(--black); color: var(--white); }
+    .totals { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .totals-row { display: flex; justify-content: space-between; }
+    .totals-row.discount { color: var(--gold); }
+    .totals-row.total { font-weight: 600; font-size: 15px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .btn-checkout {
+      background: var(--black); color: var(--white);
+      padding: 16px; font-size: 11px; letter-spacing: .2em;
+      text-transform: uppercase; transition: background .2s;
+    }
+    .btn-checkout:hover { background: var(--gold); }
+
+    /* Wishlist items */
+    .wishlist-item {
+      display: grid; grid-template-columns: 70px 1fr;
+      gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .wishlist-item img { width: 70px; height: 84px; -o-object-fit: cover; object-fit: cover; }
+
+    /* ════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════ */
+    footer { background: var(--black); color: var(--white); margin-top: 80px; }
+    .footer-newsletter {
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding: 48px 24px; text-align: center;
+    }
+    .footer-newsletter h3 { font-family: var(--serif); font-size: 28px; margin-bottom: 8px; }
+    .footer-newsletter p {
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.45); margin-bottom: 24px;
+    }
+    .newsletter-form { display: flex; max-width: 420px; margin: 0 auto; }
+    .newsletter-form input {
+      flex: 1; background: transparent; border: 1px solid rgba(255,255,255,.25);
+      border-right: none; padding: 12px 16px;
+      font-size: 13px; color: var(--white); outline: none;
+      transition: border-color .2s;
+    }
+    .newsletter-form input::-moz-placeholder { color: rgba(255,255,255,.3); }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,.3); }
+    .newsletter-form input:focus { border-color: var(--gold); }
+    .newsletter-form button {
+      background: var(--gold); color: var(--black);
+      padding: 12px 20px; font-size: 10px; letter-spacing: .15em;
+      text-transform: uppercase; transition: background .2s; white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--gold-light); }
+    .footer-grid {
+      max-width: 1400px; margin: 0 auto;
+      padding: 56px 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    }
+    .footer-brand-name { font-family: var(--serif); font-size: 22px; margin-bottom: 12px; }
+    .footer-brand-desc { font-size: 12px; line-height: 1.8; color: rgba(255,255,255,.4); }
+    .footer-socials { display: flex; gap: 16px; margin-top: 20px; }
+    .footer-socials a { color: rgba(255,255,255,.4); transition: color .2s; }
+    .footer-socials a:hover { color: var(--gold); }
+    .footer-socials svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .footer-col h5 {
+      font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.3); margin-bottom: 16px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 12px; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 20px 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      text-align: center;
+    }
+    .footer-bottom p { font-size: 10px; letter-spacing: .1em; color: rgba(255,255,255,.2); }
+    .footer-bottom a { color: rgba(255,255,255,.3); transition: color .2s; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ════════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity: .3; } 50% { opacity: 1; }
+    }
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════ */
+    @media (min-width: 640px) {
+      .collections-grid { grid-template-columns: repeat(4,1fr); }
+      .products-grid { grid-template-columns: repeat(4,1fr); }
+      .collection-grid { grid-template-columns: repeat(3,1fr); }
+      .testimonials-grid { grid-template-columns: repeat(3,1fr); }
+      .values-grid { grid-template-columns: repeat(3,1fr); }
+      .gallery-grid { grid-template-columns: repeat(3,1fr); }
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+      .gender-banners { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 768px) {
+      .collection-hero { height: 340px; }
+    }
+    @media (max-width: 639px) {
+      .modal-box { grid-template-columns: 1fr; }
+      .modal-img img { min-height: 260px; }
+      .nav-links { display: none; }
+      .menu-btn { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="nav-inner">
+    <button class="nav-btn menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="#" class="nav-logo" onclick="showPage('home')">ARUMI</a>
+    <nav class="nav-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('women')">Women</a>
+      <a href="#" onclick="showPage('men')">Men</a>
+      <a href="#" onclick="showPage('new-arrivals')">New Arrivals</a>
+      <a href="#" class="sale" onclick="showPage('sale')">Sale</a>
+      <a href="#" onclick="showPage('about')">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="toggleSearch()" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="nav-btn" onclick="openWishlist()" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge hidden" id="wishlist-count">0</span>
+      </button>
+      <button class="nav-btn" onclick="openCart()" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge hidden" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+  <div id="search-bar">
+    <input type="text" id="search-input" placeholder="Search products..." oninput="handleSearch(this.value)" />
+  </div>
+  <nav id="mobile-menu">
+    <a href="#" onclick="showPage('home');toggleMobileMenu()">Home</a>
+    <a href="#" onclick="showPage('women');toggleMobileMenu()">Women</a>
+    <a href="#" onclick="showPage('men');toggleMobileMenu()">Men</a>
+    <a href="#" onclick="showPage('new-arrivals');toggleMobileMenu()">New Arrivals</a>
+    <a href="#" style="color:var(--gold)" onclick="showPage('sale');toggleMobileMenu()">Sale</a>
+    <a href="#" onclick="showPage('about');toggleMobileMenu()">About</a>
+  </nav>
+</header>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <img src="/assets/generated/hero-woman.dim_1400x800.jpg" alt="Arumi Hero" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Season — Spring / Summer 2026</p>
+      <h1 class="hero-title">Dress with Purpose.<br><em>Live with Grace.</em></h1>
+      <p class="hero-subtitle">World-class fashion for every chapter of life</p>
+      <a href="#" class="btn-primary" onclick="showPage('women')">
+        Explore Collections
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <div class="sale-banner">
+    <p>Up to 40% Off — Use Code: <span class="code">ARUMI20</span> — Free Shipping on Orders Over $200</p>
+  </div>
+
+  <section class="collections-section fade-in">
+    <div class="section-header">
+      <p class="eyebrow">Explore</p>
+      <h2 class="section-title">Our Collections</h2>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card" onclick="showPage('women')">
+        <img src="/assets/generated/collection-women.dim_800x500.jpg" alt="Women" loading="lazy" />
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-label">
+          <h3>Women</h3>
+          <p>Shop Now <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></p>
+        </div>
+      </div>
+      <div class="collection-card" onclick="showPage('men')">
+        <img src="/assets/generated/collection-men.dim_800x500.jpg" alt="Men" loading="lazy" />
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-label">
+          <h3>Men</h3>
+          <p>Shop Now <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></p>
+        </div>
+      </div>
+      <div class="collection-card" onclick="showPage('new-arrivals')">
+        <img src="/assets/generated/hero-woman.dim_1400x800.jpg" alt="New Arrivals" loading="lazy" />
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-label">
+          <h3>New Arrivals</h3>
+          <p>Shop Now <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></p>
+        </div>
+      </div>
+      <div class="collection-card" onclick="showPage('sale')">
+        <img src="/assets/generated/hero-man.dim_700x900.jpg" alt="Best Sellers" loading="lazy" />
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-label">
+          <h3>Best Sellers</h3>
+          <p>Shop Now <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <div class="featured-inner">
+      <div class="featured-header fade-in">
+        <div>
+          <p class="eyebrow">Just In</p>
+          <h2 class="section-title">New Arrivals</h2>
+        </div>
+        <a href="#" class="view-all" onclick="showPage('new-arrivals')">
+          View All
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="products-grid" id="home-featured"></div>
+    </div>
+  </section>
+
+  <section class="gender-banners">
+    <div class="gender-banner" onclick="showPage('women')">
+      <img src="/assets/generated/collection-women.dim_800x500.jpg" alt="Women's Edit" loading="lazy" />
+      <div class="gender-banner-overlay">
+        <h3>Women's Edit</h3>
+        <p>Refined femininity for every occasion</p>
+        <span class="gender-banner-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="gender-banner" onclick="showPage('men')">
+      <img src="/assets/generated/collection-men.dim_800x500.jpg" alt="Men's Edit" loading="lazy" />
+      <div class="gender-banner-overlay">
+        <h3>Men's Edit</h3>
+        <p>Sharp, timeless, effortlessly elegant</p>
+        <span class="gender-banner-btn">Shop Now</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-strip">
+    <div class="about-strip-inner fade-in">
+      <p class="eyebrow">Our Story</p>
+      <h2>&ldquo;Born from elegance. Built for you.&rdquo;</h2>
+      <p>Arumi brings world-class fashion to every wardrobe — crafted from the world's finest fabrics, designed to move with you through every chapter of life.</p>
+      <a href="#" class="link-gold" onclick="showPage('about')">
+        Discover Our Story
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="testimonials-section">
+    <div class="section-header fade-in">
+      <p class="eyebrow">Testimonials</p>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="testimonial-text">&ldquo;Arumi has completely transformed my wardrobe. Every piece feels like it was made just for me. The quality is unmatched.&rdquo;</p>
+        <p class="testimonial-name">Emma Sinclair</p>
+        <p class="testimonial-loc">London, UK</p>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="testimonial-text">&ldquo;I've been wearing Arumi for two seasons now and the pieces only get better with age. Truly worth every penny.&rdquo;</p>
+        <p class="testimonial-name">Julien Moreau</p>
+        <p class="testimonial-loc">Paris, France</p>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="testimonial-text">&ldquo;Finally a brand that delivers on its promise. Luxurious, sophisticated, and incredibly well-crafted. My go-to for all occasions.&rdquo;</p>
+        <p class="testimonial-name">Priya Sharma</p>
+        <p class="testimonial-loc">New York, USA</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-newsletter">
+      <h3>Join the Circle</h3>
+      <p>Exclusive access to new arrivals, private sales &amp; editorial content</p>
+      <form class="newsletter-form" onsubmit="return false">
+        <input type="email" placeholder="Your email address" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand-name">ARUMI</p>
+        <p class="footer-brand-desc">Born from elegance. Built for you. World-class fashion for every chapter of life.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('women')">Women</a></li>
+          <li><a href="#" onclick="showPage('men')">Men</a></li>
+          <li><a href="#" onclick="showPage('new-arrivals')">New Arrivals</a></li>
+          <li><a href="#" onclick="showPage('sale')">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('about')">Careers</a></li>
+          <li><a href="#" onclick="showPage('about')">Press</a></li>
+          <li><a href="#" onclick="showPage('about')">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns &amp; Exchanges</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ARUMI. All rights reserved.</p>
+      <p>Built with love using <a href="https://caffeine.ai" target="_blank" rel="noreferrer">caffeine.ai</a></p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ WOMEN PAGE ══════════ -->
+<div id="page-women" class="page">
+  <div class="collection-hero">
+    <img src="/assets/generated/collection-women.dim_800x500.jpg" alt="Women" />
+    <div class="collection-hero-overlay"></div>
+    <div class="collection-hero-content">
+      <p class="eyebrow">ARUMI</p>
+      <h1>Women</h1>
+      <p>Refined femininity for every occasion</p>
+    </div>
+  </div>
+  <div class="collection-body">
+    <p class="count-label" id="women-count"></p>
+    <div class="collection-grid" id="women-grid"></div>
+  </div>
+  <div id="women-footer"></div>
+</div>
+
+<!-- ══════════ MEN PAGE ══════════ -->
+<div id="page-men" class="page">
+  <div class="collection-hero">
+    <img src="/assets/generated/collection-men.dim_800x500.jpg" alt="Men" />
+    <div class="collection-hero-overlay"></div>
+    <div class="collection-hero-content">
+      <p class="eyebrow">ARUMI</p>
+      <h1>Men</h1>
+      <p>Sharp, timeless, effortlessly elegant</p>
+    </div>
+  </div>
+  <div class="collection-body">
+    <p class="count-label" id="men-count"></p>
+    <div class="collection-grid" id="men-grid"></div>
+  </div>
+  <div id="men-footer"></div>
+</div>
+
+<!-- ══════════ NEW ARRIVALS PAGE ══════════ -->
+<div id="page-new-arrivals" class="page">
+  <div class="collection-hero">
+    <img src="/assets/generated/hero-woman.dim_1400x800.jpg" alt="New Arrivals" />
+    <div class="collection-hero-overlay"></div>
+    <div class="collection-hero-content">
+      <p class="eyebrow">ARUMI</p>
+      <h1>New Arrivals</h1>
+      <p>The latest additions to the collection</p>
+    </div>
+  </div>
+  <div class="collection-body">
+    <p class="count-label" id="new-count"></p>
+    <div class="collection-grid" id="new-grid"></div>
+  </div>
+  <div id="new-footer"></div>
+</div>
+
+<!-- ══════════ SALE PAGE ══════════ -->
+<div id="page-sale" class="page">
+  <div class="collection-hero">
+    <img src="/assets/generated/hero-man.dim_700x900.jpg" alt="Sale" />
+    <div class="collection-hero-overlay"></div>
+    <div class="collection-hero-content">
+      <p class="eyebrow">ARUMI</p>
+      <h1>Best Sellers</h1>
+      <p>Our most-loved pieces, curated for you</p>
+    </div>
+  </div>
+  <div class="collection-body">
+    <p class="count-label" id="sale-count"></p>
+    <div class="collection-grid" id="sale-grid"></div>
+  </div>
+  <div id="sale-footer"></div>
+</div>
+
+<!-- ══════════ ABOUT PAGE ══════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <img src="/assets/generated/hero-woman.dim_1400x800.jpg" alt="About Arumi" />
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-content">
+      <p class="eyebrow">Our Story</p>
+      <h1>The Art of<br><em>Refined Living</em></h1>
+    </div>
+  </div>
+  <section class="about-story">
+    <p class="eyebrow">Founded 2019</p>
+    <h2>A Vision for Accessible Luxury</h2>
+    <p>Arumi was founded with a singular vision: to bring the elegance of haute couture to the everyday wardrobe. Our pieces are crafted from the world's finest fabrics, designed to move with you through every chapter of life.</p>
+    <p>What began as a small atelier in Milan has grown into a global community of discerning individuals who refuse to choose between quality and conscience.</p>
+    <p>Today, Arumi operates across 40 countries, dressing everyone from CEOs to artists, all united by a desire for clothing that honours both the body and the soul.</p>
+  </section>
+  <section class="values-section">
+    <div class="values-inner">
+      <div class="section-header">
+        <p class="eyebrow">Our Beliefs</p>
+        <h2 class="section-title">What We Stand For</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <h3>Uncompromising Quality</h3>
+          <p>Every Arumi piece is crafted from the world's finest fabrics, from Grade-A Mongolian cashmere to Italian silk, held to standards that rival the ateliers of Paris.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+          <h3>Conscious Sustainability</h3>
+          <p>We believe luxury and responsibility are not at odds. Our supply chain is transparent, our packaging is compostable, and we plant a tree for every order placed.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Radical Inclusivity</h3>
+          <p>True style has no size, no age, no boundaries. Arumi is designed for every body, celebrating the unique elegance that each person brings to our pieces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="gallery-section">
+    <div class="section-header">
+      <p class="eyebrow">The Collection</p>
+      <h2 class="section-title">Crafted with Care</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="/assets/generated/hero-woman.dim_1400x800.jpg" alt="Arumi woman" loading="lazy" /></div>
+      <div class="gallery-item"><img src="/assets/generated/hero-man.dim_700x900.jpg" alt="Arumi man" loading="lazy" /></div>
+      <div class="gallery-item"><img src="/assets/generated/collection-women.dim_800x500.jpg" alt="Women's collection" loading="lazy" /></div>
+      <div class="gallery-item"><img src="/assets/generated/collection-men.dim_800x500.jpg" alt="Men's collection" loading="lazy" /></div>
+      <div class="gallery-item"><img src="/assets/generated/product-1.dim_600x700.jpg" alt="Product 1" loading="lazy" /></div>
+      <div class="gallery-item"><img src="/assets/generated/product-3.dim_600x700.jpg" alt="Product 3" loading="lazy" /></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-newsletter">
+      <h3>Join the Circle</h3>
+      <p>Exclusive access to new arrivals, private sales &amp; editorial content</p>
+      <form class="newsletter-form" onsubmit="return false">
+        <input type="email" placeholder="Your email address" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,.08);padding:20px 24px;">
+      <p>&copy; 2026 ARUMI. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ PRODUCT MODAL ══════════ -->
+<div id="product-modal">
+  <div class="modal-box">
+    <div class="modal-img">
+      <img id="modal-img" src="" alt="" />
+      <button class="modal-close" onclick="closeModal()">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-brand" id="modal-brand"></p>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <div class="modal-price">
+        <span class="price" id="modal-price"></span>
+        <span class="price-original hidden" id="modal-original"></span>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <p class="size-label">Select Size</p>
+      <div class="sizes" id="modal-sizes"></div>
+      <div class="modal-actions">
+        <button class="btn-add-cart" onclick="addToCartFromModal()">Add to Cart</button>
+        <button class="btn-wishlist-modal" id="modal-wishlist-btn" onclick="toggleWishlistFromModal()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Add to Wishlist
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CART SIDEBAR ══════════ -->
+<div id="cart-sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <h2>Your Cart</h2>
+    <button class="sidebar-close nav-btn" onclick="closeCart()">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sidebar-body" id="cart-items"></div>
+  <div class="sidebar-footer" id="cart-footer"></div>
+</div>
+
+<!-- ══════════ WISHLIST SIDEBAR ══════════ -->
+<div id="wishlist-sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <h2>Wishlist</h2>
+    <button class="sidebar-close nav-btn" onclick="closeWishlist()">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sidebar-body" id="wishlist-items"></div>
+</div>
+
+<div id="root" style="display:none"></div>
+
+<script>
+// ════════════════════════════════════
+// DATA
+// ════════════════════════════════════
+const PRODUCTS = [
+  { id:1, name:'Noir Silk Blouse', brand:'ARUMI', category:'women', price:189, image:'/assets/generated/product-1.dim_600x700.jpg', tags:['bestseller'], description:'Crafted from pure mulberry silk, this blouse drapes with effortless elegance. The noir hue lends a sophisticated edge to any ensemble, transitioning seamlessly from boardroom to evening soiree.', sizes:['XS','S','M','L','XL'] },
+  { id:2, name:'Ivory Cashmere Coat', brand:'ARUMI', category:'women', price:420, originalPrice:580, image:'/assets/generated/product-2.dim_600x700.jpg', tags:['sale'], description:'Woven from the finest Grade-A cashmere, this ivory coat envelops you in unparalleled warmth and refinement. A timeless investment piece that only grows more beautiful with each season.', sizes:['XS','S','M','L','XL'] },
+  { id:3, name:'Velvet Wrap Dress', brand:'ARUMI', category:'women', price:245, image:'/assets/generated/product-4.dim_600x700.jpg', tags:['new'], description:'Deep velvet meets a figure-flattering wrap silhouette. This dress commands attention at every occasion, its rich texture catching the light in the most captivating way.', sizes:['XS','S','M','L','XL'] },
+  { id:4, name:'Tailored Linen Trousers', brand:'ARUMI', category:'women', price:165, image:'/assets/generated/product-2.dim_600x700.jpg', tags:[], description:'Immaculately tailored from summer-weight linen, these trousers offer breathable luxury. The relaxed yet refined cut works beautifully styled with a tucked-in blouse or oversized knit.', sizes:['XS','S','M','L','XL'] },
+  { id:5, name:'Satin Evening Gown', brand:'ARUMI', category:'women', price:390, image:'/assets/generated/product-4.dim_600x700.jpg', tags:[], description:'This floor-length satin gown is the embodiment of modern glamour. Its bias-cut silhouette skims the body beautifully, while the liquid drape of the fabric creates an unforgettable presence.', sizes:['XS','S','M','L','XL'] },
+  { id:6, name:'Classic White Shirt', brand:'ARUMI', category:'women', price:110, image:'/assets/generated/product-1.dim_600x700.jpg', tags:[], description:'The foundation of any refined wardrobe. Cut from crisp Egyptian cotton with meticulous attention to proportion, this shirt elevates every outfit it is paired with.', sizes:['XS','S','M','L','XL'] },
+  { id:7, name:'Charcoal Wool Blazer', brand:'ARUMI', category:'men', price:320, image:'/assets/generated/product-3.dim_600x700.jpg', tags:['new'], description:'Structured in premium Italian wool with a subtle twill weave, this blazer brings sharp definition to any silhouette. Fully canvassed for a superior drape that improves with wear.', sizes:['XS','S','M','L','XL'] },
+  { id:8, name:'Navy Oxford Shirt', brand:'ARUMI', category:'men', price:135, image:'/assets/generated/product-5.dim_600x700.jpg', tags:['new'], description:'Woven from double-twisted Oxford cloth, this navy shirt offers remarkable depth of colour and texture. The slightly relaxed fit makes it equally polished tucked in or worn open.', sizes:['XS','S','M','L','XL'] },
+  { id:9, name:'Slim Fit Chinos', brand:'ARUMI', category:'men', price:150, originalPrice:195, image:'/assets/generated/product-5.dim_600x700.jpg', tags:['sale'], description:'Cut in a contemporary slim silhouette from stretch-cotton chino fabric, these trousers move with you through the day while maintaining an impeccably tailored appearance.', sizes:['XS','S','M','L','XL'] },
+  { id:10, name:'Premium Trench Coat', brand:'ARUMI', category:'men', price:480, image:'/assets/generated/product-3.dim_600x700.jpg', tags:['bestseller'], description:'An icon reimagined. This double-breasted trench in water-resistant gabardine is the ultimate outerwear investment, equally commanding in the boardroom and on the city streets.', sizes:['XS','S','M','L','XL'] },
+  { id:11, name:'Merino Turtleneck', brand:'ARUMI', category:'men', price:175, image:'/assets/generated/product-5.dim_600x700.jpg', tags:[], description:'Knitted from extra-fine Merino wool, this turtleneck provides supreme softness against the skin. The fitted ribbed construction delivers both warmth and a flattering, streamlined silhouette.', sizes:['XS','S','M','L','XL'] },
+  { id:12, name:'Tailored Dress Pants', brand:'ARUMI', category:'men', price:210, image:'/assets/generated/product-3.dim_600x700.jpg', tags:[], description:'Precision-cut in a mid-weight Italian wool blend, these dress pants exemplify understated luxury. The subtle sheen of the fabric and knife-sharp crease speak volumes without saying a word.', sizes:['XS','S','M','L','XL'] },
+  { id:13, name:'Beige Trench Coat', brand:'ARUMI', category:'women', price:395, image:'/assets/generated/product-6.dim_600x700.jpg', tags:['new','bestseller'], description:'A modern take on the heritage trench. Crafted in a warm beige twill with a belted waist and storm flap, this coat is the ultimate layering piece for transitional seasons.', sizes:['XS','S','M','L','XL'] },
+  { id:14, name:'Black Midi Skirt', brand:'ARUMI', category:'women', price:155, image:'/assets/generated/product-8.dim_600x700.jpg', tags:['new'], description:'Cut to a sophisticated midi length in smooth matte fabric, this skirt transitions effortlessly from day meetings to evening occasions. A true wardrobe essential.', sizes:['XS','S','M','L','XL'] },
+  { id:15, name:'Cream Knit Cardigan', brand:'ARUMI', category:'women', price:195, originalPrice:250, image:'/assets/generated/product-1.dim_600x700.jpg', tags:['sale'], description:'Languid and luxurious, this oversized cardigan in cream bouclé knit wraps you in softness. Layer over a silk slip dress or wear alone — both equally chic.', sizes:['XS','S','M','L','XL'] },
+  { id:16, name:'Printed Maxi Dress', brand:'ARUMI', category:'women', price:275, image:'/assets/generated/product-4.dim_600x700.jpg', tags:['new'], description:'An abstract floral print flows across fluid crepe fabric in this sweeping maxi dress. Adjustable straps and a V-neckline lend versatility to this statement piece.', sizes:['XS','S','M','L','XL'] },
+  { id:17, name:'Structured Leather Belt', brand:'ARUMI', category:'women', price:89, image:'/assets/generated/product-2.dim_600x700.jpg', tags:['bestseller'], description:'Full-grain Italian leather, a gold-tone buckle, and impeccable stitching — this belt is the finishing touch that elevates any look from polished to perfected.', sizes:['XS','S','M','L','XL'] },
+  { id:18, name:'Camel Cashmere Sweater', brand:'ARUMI', category:'men', price:230, image:'/assets/generated/product-7.dim_600x700.jpg', tags:['new','bestseller'], description:'Spun from two-ply Scottish cashmere in a warm camel tone, this crewneck sweater delivers unbeatable softness and natural warmth. A versatile staple for refined dressing.', sizes:['XS','S','M','L','XL'] },
+  { id:19, name:'Navy Slim Suit Jacket', brand:'ARUMI', category:'men', price:440, image:'/assets/generated/product-9.dim_600x700.jpg', tags:['new'], description:'A refined slim-fit jacket in deep navy wool twill. Half-canvas construction ensures a fluid drape, while patch pockets and subtle contrast lining add a modern edge.', sizes:['XS','S','M','L','XL'] },
+  { id:20, name:'Linen Summer Shirt', brand:'ARUMI', category:'men', price:120, originalPrice:160, image:'/assets/generated/product-5.dim_600x700.jpg', tags:['sale'], description:'Stone-washed pure linen gives this relaxed shirt an effortlessly lived-in feel. The slightly boxy cut and chest pocket make it ideal for warm-weather dressing at its most elegant.', sizes:['XS','S','M','L','XL'] },
+  { id:21, name:'Ribbed Polo Shirt', brand:'ARUMI', category:'men', price:98, image:'/assets/generated/product-3.dim_600x700.jpg', tags:['new'], description:'Crafted from a cotton-modal blend with subtle ribbed texture, this polo bridges the gap between smart and casual with authority. The refined collar and clean lines say everything.', sizes:['XS','S','M','L','XL'] },
+  { id:22, name:'Leather Weekend Bag', brand:'ARUMI', category:'men', price:360, image:'/assets/generated/product-7.dim_600x700.jpg', tags:['bestseller'], description:'Hand-stitched from full-grain vegetable-tanned leather, this duffle ages beautifully with use. Spacious enough for a weekend away, refined enough to carry into any room.', sizes:['One Size'] },
+];
+
+// ════════════════════════════════════
+// STATE
+// ════════════════════════════════════
+let cart = [];       // [{product, size, qty}]
+let wishlist = [];   // [product]
+let currentProduct = null;
+let selectedSize = null;
+let discountApplied = false;
+
+// ════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'women') renderCollection('women-grid', 'women-count', 'women-footer', p => p.category === 'women');
+  if (id === 'men') renderCollection('men-grid', 'men-count', 'men-footer', p => p.category === 'men');
+  if (id === 'new-arrivals') renderCollection('new-grid', 'new-count', 'new-footer', p => p.tags.includes('new'));
+  if (id === 'sale') renderCollection('sale-grid', 'sale-count', 'sale-footer', p => p.tags.includes('bestseller') || p.tags.includes('sale'));
+}
+
+// ════════════════════════════════════
+// RENDER HELPERS
+// ════════════════════════════════════
+function productCardHTML(p) {
+  const badge = p.tags.includes('new') ? '<span class="product-badge">New</span>' :
+                p.tags.includes('sale') ? '<span class="product-badge sale">Sale</span>' :
+                p.tags.includes('bestseller') ? '<span class="product-badge">Best Seller</span>' : '';
+  const inWL = wishlist.some(w => w.id === p.id);
+  return `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-card-img">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        ${badge}
+        <button class="wishlist-btn ${inWL ? 'active' : ''}" id="wl-btn-${p.id}"
+          onclick="event.stopPropagation();toggleWishlist(${p.id})" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <p class="product-brand">${p.brand}</p>
+        <p class="product-name">${p.name}</p>
+        <div class="product-price">
+          <span class="price">$${p.price}</span>
+          ${p.originalPrice ? `<span class="price-original">$${p.originalPrice}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderCollection(gridId, countId, footerId, filterFn) {
+  const items = PRODUCTS.filter(filterFn);
+  document.getElementById(gridId).innerHTML = items.map(productCardHTML).join('');
+  document.getElementById(countId).textContent = items.length + ' pieces';
+  // Add footer
+  const footer = document.getElementById(footerId);
+  if (footer && !footer.dataset.rendered) {
+    footer.dataset.rendered = '1';
+    footer.innerHTML = `<footer>
+      <div class="footer-newsletter"><h3>Join the Circle</h3>
+      <p>Exclusive access to new arrivals, private sales &amp; editorial content</p>
+      <form class="newsletter-form" onsubmit="return false"><input type="email" placeholder="Your email address" /><button type="submit">Subscribe</button></form></div>
+      <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,.08);padding:20px 24px;"><p>&copy; 2026 ARUMI. All rights reserved.</p></div></footer>`;
+  }
+}
+
+// ════════════════════════════════════
+// HOME FEATURED
+// ════════════════════════════════════
+function renderHomeFeatured() {
+  const featured = [
+    ...PRODUCTS.filter(p => p.tags.includes('new')),
+    ...PRODUCTS.filter(p => p.tags.includes('bestseller')),
+  ].filter((p,i,a) => a.findIndex(x=>x.id===p.id)===i).slice(0,4);
+  document.getElementById('home-featured').innerHTML = featured.map(productCardHTML).join('');
+}
+
+// ════════════════════════════════════
+// MODAL
+// ════════════════════════════════════
+function openModal(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  currentProduct = p;
+  selectedSize = p.sizes[0];
+  document.getElementById('modal-img').src = p.image;
+  document.getElementById('modal-img').alt = p.name;
+  document.getElementById('modal-brand').textContent = p.brand;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-price').textContent = '$' + p.price;
+  const orig = document.getElementById('modal-original');
+  if (p.originalPrice) { orig.textContent = '$' + p.originalPrice; orig.classList.remove('hidden'); }
+  else { orig.classList.add('hidden'); }
+  document.getElementById('modal-desc').textContent = p.description;
+  const sizesEl = document.getElementById('modal-sizes');
+  sizesEl.innerHTML = p.sizes.map(s => `<button class="size-btn ${s===selectedSize?'active':''}" onclick="selectSize('${s}')">${s}</button>`).join('');
+  updateWishlistModalBtn();
+  document.getElementById('product-modal').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('product-modal').classList.remove('open');
+  if (!document.getElementById('cart-sidebar').classList.contains('open') &&
+      !document.getElementById('wishlist-sidebar').classList.contains('open')) {
+    document.getElementById('overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+function selectSize(s) {
+  selectedSize = s;
+  document.querySelectorAll('#modal-sizes .size-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === s);
+  });
+}
+
+function addToCartFromModal() {
+  if (!currentProduct || !selectedSize) return;
+  const existing = cart.find(i => i.product.id === currentProduct.id && i.size === selectedSize);
+  if (existing) existing.qty++;
+  else cart.push({ product: currentProduct, size: selectedSize, qty: 1 });
+  updateCartUI();
+  closeModal();
+  openCart();
+}
+
+function toggleWishlistFromModal() {
+  if (!currentProduct) return;
+  toggleWishlist(currentProduct.id);
+  updateWishlistModalBtn();
+}
+
+function updateWishlistModalBtn() {
+  if (!currentProduct) return;
+  const inWL = wishlist.some(w => w.id === currentProduct.id);
+  const btn = document.getElementById('modal-wishlist-btn');
+  btn.classList.toggle('active', inWL);
+  btn.querySelector('svg').style.fill = inWL ? 'var(--gold)' : 'none';
+  btn.querySelector('svg').style.stroke = inWL ? 'var(--gold)' : 'currentColor';
+}
+
+// ════════════════════════════════════
+// WISHLIST
+// ════════════════════════════════════
+function toggleWishlist(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const idx = wishlist.findIndex(w => w.id === id);
+  if (idx >= 0) wishlist.splice(idx, 1);
+  else wishlist.push(p);
+  updateWishlistBadge();
+  updateAllWishlistBtns();
+  renderWishlistSidebar();
+}
+
+function updateWishlistBadge() {
+  const badge = document.getElementById('wishlist-count');
+  badge.textContent = wishlist.length;
+  badge.classList.toggle('hidden', wishlist.length === 0);
+}
+
+function updateAllWishlistBtns() {
+  document.querySelectorAll('[id^="wl-btn-"]').forEach(btn => {
+    const id = parseInt(btn.id.replace('wl-btn-',''));
+    const inWL = wishlist.some(w => w.id === id);
+    btn.classList.toggle('active', inWL);
+  });
+}
+
+function openWishlist() {
+  renderWishlistSidebar();
+  document.getElementById('wishlist-sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeWishlist() {
+  document.getElementById('wishlist-sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderWishlistSidebar() {
+  const el = document.getElementById('wishlist-items');
+  if (wishlist.length === 0) {
+    el.innerHTML = '<div class="empty-state"><p>Your wishlist is empty</p></div>';
+    return;
+  }
+  el.innerHTML = wishlist.map(p => `
+    <div class="wishlist-item">
+      <img src="${p.image}" alt="${p.name}" />
+      <div>
+        <p class="cart-item-name">${p.name}</p>
+        <p class="cart-item-size">$${p.price}</p>
+        <button class="remove-btn" onclick="toggleWishlist(${p.id})">Remove</button>
+        <button class="btn-add-cart" style="margin-top:8px;padding:8px 16px;font-size:10px" onclick="openModal(${p.id})">Add to Cart</button>
+      </div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════
+// CART
+// ════════════════════════════════════
+function openCart() {
+  renderCartSidebar();
+  document.getElementById('cart-sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cart-sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  const badge = document.getElementById('cart-count');
+  badge.textContent = count;
+  badge.classList.toggle('hidden', count === 0);
+  renderCartSidebar();
+}
+
+function changeQty(id, size, delta) {
+  const item = cart.find(i => i.product.id === id && i.size === size);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => !(i.product.id === id && i.size === size));
+  updateCartUI();
+}
+
+function removeFromCart(id, size) {
+  cart = cart.filter(i => !(i.product.id === id && i.size === size));
+  updateCartUI();
+}
+
+function applyDiscount() {
+  const code = document.getElementById('discount-input').value.toUpperCase();
+  if (code === 'ARUMI20') {
+    discountApplied = true;
+    renderCartSidebar();
+  } else {
+    alert('Invalid discount code. Try ARUMI20');
+  }
+}
+
+function renderCartSidebar() {
+  const itemsEl = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<div class="empty-state"><p>Your cart is empty</p></div>';
+    footerEl.innerHTML = '';
+    return;
+  }
+  itemsEl.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <img src="${i.product.image}" alt="${i.product.name}" />
+      <div class="cart-item-info">
+        <p class="cart-item-name">${i.product.name}</p>
+        <p class="cart-item-size">${i.size}</p>
+        <div class="cart-item-row">
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${i.product.id},'${i.size}',-1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty(${i.product.id},'${i.size}',1)">+</button>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${i.product.id},'${i.size}')">Remove</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  const subtotal = cart.reduce((s,i) => s + i.product.price * i.qty, 0);
+  const discount = discountApplied ? subtotal * 0.2 : 0;
+  const total = subtotal - discount;
+
+  footerEl.innerHTML = `
+    <div class="discount-row">
+      <input id="discount-input" class="discount-input" placeholder="DISCOUNT CODE" value="${discountApplied ? 'ARUMI20' : ''}" ${discountApplied ? 'readonly' : ''} />
+      <button class="btn-apply" onclick="applyDiscount()">${discountApplied ? '✓' : 'Apply'}</button>
+    </div>
+    <div class="totals">
+      <div class="totals-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+      ${discountApplied ? `<div class="totals-row discount"><span>Discount (20%)</span><span>-$${discount.toFixed(2)}</span></div>` : ''}
+      <div class="totals-row total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+    </div>
+    <button class="btn-checkout" onclick="alert('Secure checkout — enter payment details to complete your order.')">Proceed to Checkout</button>`;
+}
+
+// ════════════════════════════════════
+// SEARCH
+// ════════════════════════════════════
+function toggleSearch() {
+  const bar = document.getElementById('search-bar');
+  bar.classList.toggle('open');
+  if (bar.classList.contains('open')) document.getElementById('search-input').focus();
+}
+
+function handleSearch(query) {
+  if (!query.trim()) return;
+  const q = query.toLowerCase();
+  const results = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+  // Show results in a simple overlay
+  let resultsDiv = document.getElementById('search-results');
+  if (!resultsDiv) {
+    resultsDiv = document.createElement('div');
+    resultsDiv.id = 'search-results';
+    resultsDiv.style.cssText = 'position:fixed;top:100px;left:50%;transform:translateX(-50%);width:90%;max-width:600px;background:var(--white);border:1px solid var(--border);z-index:150;max-height:400px;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.12)';
+    document.body.appendChild(resultsDiv);
+  }
+  if (!query.trim()) { resultsDiv.innerHTML = ''; return; }
+  resultsDiv.innerHTML = results.length === 0 ? '<p style="padding:24px;text-align:center;color:var(--muted)">No results found</p>' :
+    results.map(p => `<div style="display:grid;grid-template-columns:60px 1fr;gap:12px;padding:12px;border-bottom:1px solid var(--border);cursor:pointer" onclick="document.getElementById('search-results').innerHTML='';toggleSearch();openModal(${p.id})">
+      <img src="${p.image}" alt="${p.name}" style="width:60px;height:72px;object-fit:cover" />
+      <div style="padding:4px 0"><p style="font-family:var(--serif);font-size:15px">${p.name}</p><p style="font-size:12px;color:var(--muted);margin-top:4px">$${p.price}</p></div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════
+// CLOSE ALL
+// ════════════════════════════════════
+function closeAll() {
+  closeModal();
+  closeCart();
+  closeWishlist();
+  const sr = document.getElementById('search-results');
+  if (sr) sr.innerHTML = '';
+}
+
+// ════════════════════════════════════
+// MOBILE MENU
+// ════════════════════════════════════
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ════════════════════════════════════
+// SCROLL EFFECTS
+// ════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  // Fade-in on scroll
+  document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+});
+
+// ════════════════════════════════════
+// KEYBOARD
+// ════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAll();
+});
+
+// ════════════════════════════════════
+// INIT
+// ════════════════════════════════════
+renderHomeFeatured();
+// Initial fade-in check
+setTimeout(() => {
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+}, 100);
+</script>
+</body>
 </html>
