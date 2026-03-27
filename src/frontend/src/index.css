@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0rem;
+    --color-black: 0.08 0 0;
+    --color-white: 0.985 0 0;
+    --color-gold: 0.735 0.118 84;
+    --color-beige: 0.955 0.018 80;
+    --background: 0.985 0 0;
+    --foreground: 0.08 0 0;
+    --card: 0.985 0 0;
+    --card-foreground: 0.08 0 0;
+    --popover: 0.985 0 0;
+    --popover-foreground: 0.08 0 0;
+    --primary: 0.08 0 0;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.955 0.018 80;
+    --secondary-foreground: 0.08 0 0;
+    --muted: 0.955 0.018 80;
+    --muted-foreground: 0.45 0 0;
+    --accent: 0.735 0.118 84;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0 0;
+    --input: 0.88 0 0;
+    --ring: 0.735 0.118 84;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.08 0 0;
+    --sidebar-primary: 0.08 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.955 0.018 80;
+    --sidebar-accent-foreground: 0.08 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.735 0.118 84;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: "Cormorant Garamond", serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: "Cormorant Garamond", serif;
+  }
+  .font-sans {
+    font-family: "Inter", sans-serif;
+  }
+  .gold-underline {
+    position: relative;
+  }
+  .gold-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: oklch(var(--color-gold));
+    transition: width 0.3s ease;
+  }
+  .gold-underline:hover::after {
+    width: 100%;
+  }
+  .product-img-wrap img {
+    transition: transform 0.5s ease;
+  }
+  .product-img-wrap:hover img {
+    transform: scale(1.06);
+  }
+}
